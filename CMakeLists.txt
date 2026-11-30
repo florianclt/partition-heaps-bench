@@ -22,3 +22,6 @@ enable_testing()
 add_executable(test_heaps tests/test_heaps.cpp)
 target_link_libraries(test_heaps PRIVATE pqbench_core)
 add_test(NAME heaps COMMAND test_heaps)
+
+add_library(pqbench_graph STATIC src/graph.cpp)
+target_link_libraries(pqbench_graph PUBLIC pqbench_core)
