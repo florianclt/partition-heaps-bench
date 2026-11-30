@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "pqbench/heaps/dary_heap.hpp"
+#include "pqbench/heaps/pairing_heap.hpp"
 
 using namespace pqbench;
 
@@ -100,6 +101,8 @@ int main() {
   suite<BinaryHeapInline>();
   suite<QuaternaryHeapInline>();
   suite<DaryHeapInline<8>>();
+
+  suite<PairingHeap>();
   std::printf(failures ? "\n%d FAILURE(S)\n" : "\nall tests passed\n", failures);
   return failures ? 1 : 0;
 }
