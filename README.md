@@ -8,7 +8,10 @@ We compare them with the classical priority queues inside Dijkstra's algorithm a
 
 ## Quick start
 ```bash
-WIP
+cmake -S . -B build && cmake --build build -j
+./build/test_heaps                                   # differential tests
+./build/pqbench dijkstra graph=random n=100000 deg=16
+scripts/run_all.sh medium                            # full experiment + figures
 ```
 
 ## Heaps
@@ -23,13 +26,23 @@ WIP
 \* amortized.
 
 ## Methodology
-The partition-heap workload follows [Partition-based Simple Heaps](https://arxiv.org/abs/2603.01206) (Brodal, Iacono, Rysgaard, Wild, LATIN 2026). The operation-trace methodology follows [A back-to-basics empirical study of priority queues](https://arxiv.org/abs/1403.0252) (Larkin, Sen, Tarjan, ALENEX 2014).
+- **Identical inputs.** Graphs are generated once from a seed. Synthetic traces are recorded once with a reference heap and replayed on every heap.
+- **Correctness.** Dijkstra distance checksums and the popped sequence must agree across heaps (`correct` column). `test_heaps` checks every heap against `std::set`, including adversarial cases from the paper.
+- **Timing.** One warm-up run, then at least `reps` runs and at least `min_ms`. We report the median, and the ratio to the best heap on the same input.
+- **Per-operation latency.** p50, p99 and max of delete-min and decrease-key (TSC cycles), from a separate instrumented run. This measures the practical cost of amortized-only bounds.
+- **LP internals.** Maximum number of lists (vs the 2 lg n + 1 bound of Lemma 3.1), and the maximum and average |S₁| scanned per delete-min.
+- **Hardware counters.** `perf stat -e L1-dcache-load-misses,cache-misses,branch-misses build/pqbench ... heaps=lp`.
 
-## Experiments
-WIP
+## Experiments (`pqbench sweep`)
+| Id | Variable | Setup |
+|---|---|---|
+| E1 | Graph density | random graphs, degree 2 → 128 |
+| E2 | Graph family | grid, R-MAT power-law, DIMACS road networks |
+| E3 | Decrease-key frequency | traces with k ∈ {0, 1, 4, 16, 64, 256}, modes `middle` and `min` |
+| E4 | Instance size | n from 10³ to 4·10⁶ at degree 16 |
 
 ## Results
-WIP
+*Run `scripts/run_all.sh` and add the figures and main finding here.*
 
 ## Citation
 See `CITATION.cff`.
