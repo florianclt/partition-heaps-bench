@@ -11,7 +11,7 @@
 #include "pqbench/heaps/dary_heap.hpp"
 #include "pqbench/heaps/lp_heap.hpp"
 #include "pqbench/heaps/pairing_heap.hpp"
-#include "pqbench/workload.hpp"
+#include "pqbench/workloads.hpp"
 
 using namespace pqbench;
 
