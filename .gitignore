@@ -1,0 +1,5 @@
+build/
+data/
+*.csv
+!results/**/*.csv
+__pycache__/
