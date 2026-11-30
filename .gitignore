@@ -4,3 +4,5 @@ py_compile/
 *.csv
 !results/**/*.csv
 __pycache__/
+Testing/
+results/
