@@ -12,6 +12,7 @@
 
 #include "pqbench/heaps/dary_heap.hpp"
 #include "pqbench/heaps/pairing_heap.hpp"
+#include "pqbench/heaps/lp_heap.hpp"
 
 using namespace pqbench;
 
@@ -103,6 +104,7 @@ int main() {
   suite<DaryHeapInline<8>>();
 
   suite<PairingHeap>();
+  suite<LPHeap>();
   std::printf(failures ? "\n%d FAILURE(S)\n" : "\nall tests passed\n", failures);
   return failures ? 1 : 0;
 }
