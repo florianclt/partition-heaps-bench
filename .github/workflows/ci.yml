@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPQBENCH_NATIVE=OFF
+      - name: Build
+        run: cmake --build build -j
+      - name: Differential tests
+        run: ./build/test_heaps
+      - name: Smoke benchmark
+        run: ./build/pqbench dijkstra graph=random n=20000 deg=8 reps=1 min_ms=0 out=smoke.csv
