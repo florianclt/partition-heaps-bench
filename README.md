@@ -23,7 +23,7 @@ WIP
 \* amortized.
 
 ## Methodology
-WIP
+The partition-heap workload follows [Partition-based Simple Heaps](https://arxiv.org/abs/2603.01206) (Brodal, Iacono, Rysgaard, Wild, LATIN 2026). The operation-trace methodology follows [A back-to-basics empirical study of priority queues](https://arxiv.org/abs/1403.0252) (Larkin, Sen, Tarjan, ALENEX 2014).
 
 ## Experiments
 WIP

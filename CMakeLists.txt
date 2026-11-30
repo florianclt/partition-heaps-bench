@@ -25,3 +25,7 @@ add_test(NAME heaps COMMAND test_heaps)
 
 add_library(pqbench_graph STATIC src/graph.cpp)
 target_link_libraries(pqbench_graph PUBLIC pqbench_core)
+
+add_executable(test_workloads tests/test_workloads.cpp)
+target_link_libraries(test_workloads PRIVATE pqbench_graph)
+add_test(NAME workloads COMMAND test_workloads)
