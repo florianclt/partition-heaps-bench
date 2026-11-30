@@ -29,3 +29,6 @@ target_link_libraries(pqbench_graph PUBLIC pqbench_core)
 add_executable(test_workloads tests/test_workloads.cpp)
 target_link_libraries(test_workloads PRIVATE pqbench_graph)
 add_test(NAME workloads COMMAND test_workloads)
+
+add_executable(pqbench src/main.cpp)
+target_link_libraries(pqbench PRIVATE pqbench_graph)

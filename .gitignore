@@ -1,5 +1,6 @@
 build/
 data/
+py_compile/
 *.csv
 !results/**/*.csv
 __pycache__/

@@ -1,0 +1,9 @@
+date:     2026-11-30T16:39:41+01:00
+commit:   b21763d
+compiler: c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+kernel:   Linux 6.18.58.1-microsoft-standard-WSL2
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7840HS w/ Radeon 780M Graphics
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
